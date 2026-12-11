@@ -114,6 +114,19 @@ wheels = [
 ]
 
 [[package]]
+name = "array-api-random"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "array-api-compat" },
+    { name = "types-array-api" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/87/74/37f5f0a2c3bd5b7683b65b5e486b5ee9f3b5b892090d6964d9d5badf5509/array_api_random-1.1.0.tar.gz", hash = "sha256:1914398f4c6d4cd9cd208041dcd1b9b8906006deeb41ae6ac4c1ba3843936538", size = 19364, upload-time = "2026-12-11T14:37:12.863Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f8/d6/1c52ee54f5ea579edc0e4f47c64285d5d834359117de4d1f69abb6b71c57/array_api_random-1.1.0-py3-none-any.whl", hash = "sha256:1ec176a1e4bea545ebd67b467bf311c86f96f7d846594a4fdc3a6a688bc563f9", size = 17423, upload-time = "2026-12-11T14:37:11.69Z" },
+]
+
+[[package]]
 name = "asttokens"
 version = "3.0.2"
 source = { registry = "https://pypi.org/simple" }
@@ -2773,7 +2786,7 @@ wheels = [
 
 [[package]]
 name = "ultrasphere"
-version = "2.0.4"
+version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aquarel" },
@@ -2789,9 +2802,9 @@ dependencies = [
     { name = "typer" },
     { name = "types-array-api" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1e/f3/4de10bb786c0cd06cb2b492128b59218de022d9e85b9da24053181ce5124/ultrasphere-2.0.4.tar.gz", hash = "sha256:2ee55ffd9ee6dbae56c395c9dbb5874bef1fd1b5b5381be31a33be84480e1e26", size = 26798, upload-time = "2025-10-31T11:33:50.06Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ed/4c/fd557b7b77ed13f41ef9038df764e37d0cef4ce2fe0f8b302e5fd6eded61/ultrasphere-2.1.0.tar.gz", hash = "sha256:a7febf5a7031c8d215bf5eec9e7f9e8547834e359c1b35788c10a4dc6496c62e", size = 25057, upload-time = "2026-11-08T03:17:04.781Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/1c/cdeb8820a6c517c4e757c7b6f91ce3a78d2c81c64243715cf4147e8844b0/ultrasphere-2.0.4-py3-none-any.whl", hash = "sha256:7d6521ec107051498fb2fbf64a29691df0f82dd634c5efaa45946d0c0dbb126b", size = 23796, upload-time = "2025-10-31T11:33:48.892Z" },
+    { url = "https://files.pythonhosted.org/packages/bf/0f/7cd71d488fb966e2bd817e7527199173d5a1bd0787f59ca37c465f41dcdf/ultrasphere-2.1.0-py3-none-any.whl", hash = "sha256:7edb2a28907976646ce79ba47ac56b13d5e19a9cc416be027dee75a61523c9a2", size = 23293, upload-time = "2026-11-08T03:17:03.517Z" },
 ]
 
 [[package]]
@@ -2817,6 +2830,7 @@ cli = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "array-api-random" },
     { name = "coverage" },
     { name = "packaging-34j", extra = ["test"] },
     { name = "pytest" },
@@ -2844,6 +2858,7 @@ provides-extras = ["cli"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "array-api-random", specifier = ">=1.1" },
     { name = "coverage" },
     { name = "packaging-34j", extras = ["test"], specifier = ">=1.1.8" },
     { name = "pytest" },

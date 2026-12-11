@@ -1,6 +1,7 @@
 from typing import Any
 
 import array_api_extra as xpx
+import array_api_random as xpr
 import numpy as np
 import pytest
 from array_api._2024_12 import Array, ArrayNamespaceFull
@@ -22,9 +23,7 @@ def test_match_scipy(n_end: int, xp: ArrayNamespaceFull, k: Array, device: Any, 
         pytest.skip("sph_harm_y_all only supports float64")
     c = create_spherical()
     shape = ()
-    x = xp.random.random_uniform(
-        low=-1, high=1, shape=(c.c_ndim, *shape), device=device, dtype=dtype
-    )
+    x = xpr.uniform(0, (c.c_ndim, *shape), low=-1, high=1, xp=xp, device=device, dtype=dtype)
     x_spherical = c.from_cartesian(x)
     expected = sph_harm_y_all(
         n_end - 1,

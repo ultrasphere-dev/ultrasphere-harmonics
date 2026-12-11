@@ -180,7 +180,7 @@ def type_b(
 
     """
     xp = array_namespace(theta)
-    if isinstance(s_beta, int):
+    if isinstance(s_beta, int | float):
         s_beta = xp.asarray(s_beta, dtype=theta.dtype, device=theta.device)
     # using broadcasting may cause problems, we have to be very careful here
     l_beta = xp.arange(0, n_end, dtype=theta.dtype, device=theta.device)[
@@ -261,7 +261,7 @@ def type_bdash(
 
     """
     xp = array_namespace(theta)
-    if isinstance(s_alpha, int):
+    if isinstance(s_alpha, int | float):
         s_alpha = xp.asarray(s_alpha, dtype=theta.dtype, device=theta.device)
     l_alpha = xp.arange(0, n_end, dtype=theta.dtype, device=theta.device)[
         (None,) * (theta.ndim) + (slice(None),)
@@ -348,9 +348,9 @@ def type_c(
 
     """
     xp = array_namespace(theta)
-    if isinstance(s_alpha, int):
+    if isinstance(s_alpha, int | float):
         s_alpha = xp.asarray(s_alpha, dtype=theta.dtype, device=theta.device)
-    if isinstance(s_beta, int):
+    if isinstance(s_beta, int | float):
         s_beta = xp.asarray(s_beta, dtype=theta.dtype, device=theta.device)
     l_alpha = xp.arange(0, n_end, dtype=theta.dtype, device=theta.device)[
         (None,) * (theta.ndim) + (slice(None), None)

@@ -1,6 +1,7 @@
 from typing import Any, Literal
 
 import array_api_extra as xpx
+import array_api_random as xpr
 import pytest
 from array_api._2024_12 import ArrayNamespaceFull
 from jacobi_poly import gegenbauer_all as gegenbauer
@@ -39,9 +40,7 @@ def test_addition_theorem_same_x[TSpherical, TCartesian](
 
     """
     shape = (5,)
-    x = xp.random.random_uniform(
-        low=-1, high=1, shape=(c.c_ndim, *shape), dtype=dtype, device=device
-    )
+    x = xpr.uniform(0, (c.c_ndim, *shape), low=-1, high=1, xp=xp, dtype=dtype, device=device)
     x_spherical = c.from_cartesian(x)
     n = xp.arange(n_end, device=device)[(None,) * len(shape) + (slice(None),)]
     expected = (
@@ -92,12 +91,9 @@ def test_addition_theorem[TSpherical, TCartesian](
 
     """
     shape = (5,)
-    x = xp.random.random_uniform(
-        low=-1, high=1, shape=(c.c_ndim, *shape), dtype=dtype, device=device
-    )
-    y = xp.random.random_uniform(
-        low=-1, high=1, shape=(c.c_ndim, *shape), dtype=dtype, device=device
-    )
+    stream = xpr.RngStream(0)
+    x = xpr.uniform(stream(), (c.c_ndim, *shape), low=-1, high=1, xp=xp, dtype=dtype, device=device)
+    y = xpr.uniform(stream(), (c.c_ndim, *shape), low=-1, high=1, xp=xp, dtype=dtype, device=device)
 
     # [...]
     x_spherical = c.from_cartesian(x)

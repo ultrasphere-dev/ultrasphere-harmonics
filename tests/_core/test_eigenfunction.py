@@ -1,5 +1,6 @@
 from typing import Any
 
+import array_api_random as xpr
 import numpy as np
 import pytest
 from array_api._2024_12 import ArrayNamespaceFull
@@ -162,7 +163,7 @@ def _type_c_scalar(
 
 
 def test_type_b(xp: ArrayNamespaceFull, dtype: Any, device: Any) -> None:
-    for theta in xp.random.random_uniform(low=0, high=xp.pi, shape=(3), device=device, dtype=dtype):
+    for theta in xpr.uniform(0, (3,), low=0, high=xp.pi, xp=xp, device=device, dtype=dtype):
         # we refer to 3d spherical harmonics table where s_beta = 0
         # https://en.wikipedia.org/wiki/Table_of_spherical_harmonics
         s_beta = 0
@@ -188,9 +189,7 @@ def test_type_c(
 ) -> None:
     # we consider O(2) \otimes O(2) 4d spherical harmonics where s_beta = 1
     # http://kuiperbelt.la.coocan.jp/sf/egan/Diaspora/atomic-orbital/laplacian/4D-2.html
-    for theta in xp.random.random_uniform(
-        low=0, high=xp.pi / 2, shape=(3), device=device, dtype=dtype
-    ):
+    for theta in xpr.uniform(0, (3,), low=0, high=xp.pi / 2, xp=xp, device=device, dtype=dtype):
         for l, l_alpha, l_beta in [
             (0, 0, 0),
             (1, 1, 0),

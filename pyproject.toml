@@ -45,6 +45,7 @@ scripts.ultrasphere-harmonics = "ultrasphere_harmonics.cli:app"
 
 [dependency-groups]
 dev = [
+  "array-api-random>=1.1",
   "coverage",
   "packaging-34j[test]>=1.1.8",
   "pytest",
