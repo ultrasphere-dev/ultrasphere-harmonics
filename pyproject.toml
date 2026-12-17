@@ -50,7 +50,7 @@ dev = [
   "packaging-34j[test]>=1.1.8",
   "pytest",
   "pytest-cov",
-  "torch>=2.9",
+  "torch>=2.16.0",
 ]
 docs = [
   "packaging-34j[docs]",
